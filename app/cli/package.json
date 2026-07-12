@@ -1,0 +1,29 @@
+{
+  "name": "@trak/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "trak": "dist/main.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "bun build src/main.ts --outdir dist --target bun && tsc --emitDeclarationOnly",
+    "build:bin": "cd dist && bun build ../src/main.ts --compile --outfile trak && rm -f .*.bun-build && (codesign --remove-signature trak 2>/dev/null; codesign -s - trak)",
+    "test": "bun test",
+    "dev": "bun run src/main.ts"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.9",
+    "@trak/core": "workspace:*",
+    "@trak/linear": "workspace:*",
+    "@trak/notion": "workspace:*",
+    "@trak/skills": "workspace:*",
+    "yargs": "^17"
+  },
+  "devDependencies": {
+    "@types/bun": "^1",
+    "@types/yargs": "^17",
+    "typescript": "^5"
+  }
+}

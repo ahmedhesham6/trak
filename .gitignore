@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.turbo/
+*.tsbuildinfo
+*.bun-build
+openspec/*
+.claude
+.codex
+.pi
+docs
